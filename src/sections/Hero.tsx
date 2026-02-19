@@ -1,5 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { ArrowDown, Github, Linkedin, Mail, ChevronRight, Cpu } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Github, Linkedin, Mail, ChevronRight, Cpu } from 'lucide-react'
+
+interface HeroProps {
+  darkMode: boolean
+}
 
 const TYPED_WORDS = [
   'backend systems.',
@@ -9,7 +13,7 @@ const TYPED_WORDS = [
   'event-driven architecture.',
 ]
 
-function useTypewriter(words, speed = 80, pause = 2000) {
+function useTypewriter(words: string[], speed: number = 80, pause: number = 2000): string {
   const [text, setText] = useState('')
   const [wordIndex, setWordIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -39,11 +43,11 @@ function useTypewriter(words, speed = 80, pause = 2000) {
   return text
 }
 
-export default function Hero({ darkMode }) {
+export default function Hero({ darkMode }: HeroProps) {
   const typed = useTypewriter(TYPED_WORDS)
-  const heroRef = useRef(null)
+  const heroRef = useRef<HTMLElement>(null)
 
-  const scrollToSection = (href) => {
+  const scrollToSection = (href: string) => {
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }

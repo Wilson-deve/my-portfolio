@@ -1,7 +1,36 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Mail, Github, Linkedin, MapPin, Send, ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react'
 
-const CONTACT_LINKS = [
+interface ContactProps {
+  darkMode: boolean
+}
+
+interface ContactLink {
+  icon: React.ElementType
+  label: string
+  value: string
+  href: string | null
+  color: string
+}
+
+interface FormState {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+type FormStatus = 'idle' | 'loading' | 'success' | 'error'
+
+interface FormErrors {
+  name?: string
+  email?: string
+  subject?: string
+  message?: string
+  [key: string]: string | undefined
+}
+
+const CONTACT_LINKS: ContactLink[] = [
   {
     icon: Mail,
     label: 'Email',
@@ -34,13 +63,13 @@ const CONTACT_LINKS = [
 
 const INITIAL_FORM = { name: '', email: '', subject: '', message: '' }
 
-export default function Contact({ darkMode }) {
-  const [form, setForm] = useState(INITIAL_FORM)
-  const [status, setStatus] = useState('idle') // idle | loading | success | error
-  const [errors, setErrors] = useState({})
+export default function Contact({ darkMode }: ContactProps) {
+const [form, setForm] = useState<FormState>(INITIAL_FORM)
+const [status, setStatus] = useState<FormStatus>('idle')
+const [errors, setErrors] = useState<FormErrors>({})
 
   const validate = () => {
-    const errs = {}
+    const errs: FormErrors = {}
     if (!form.name.trim()) errs.name = 'Name is required'
     if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) errs.email = 'Valid email required'
     if (!form.subject.trim()) errs.subject = 'Subject is required'
@@ -48,15 +77,15 @@ export default function Contact({ darkMode }) {
     return errs
   }
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }))
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const errs = validate()
+    const errs: FormErrors = validate()
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
       return

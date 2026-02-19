@@ -1,7 +1,10 @@
-import React from 'react'
 import { Github, Linkedin, Mail, Terminal, Heart } from 'lucide-react'
 
-export default function Footer({ darkMode }) {
+interface FooterProps {
+  darkMode: boolean
+}
+
+export default function Footer({ darkMode }: FooterProps) {
   return (
     <footer className={`relative border-t ${darkMode ? 'border-white/[0.05]' : 'border-slate-200'} py-12 px-6`}>
       <div className="max-w-6xl mx-auto">

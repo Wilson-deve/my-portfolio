@@ -1,7 +1,23 @@
-import React from 'react'
 import { Code2, Package, Wrench, BookOpen } from 'lucide-react'
 
-const SKILL_CATEGORIES = [
+interface SkillsProps {
+  darkMode: boolean
+}
+
+interface SkillCategory {
+  icon: React.ElementType
+  label: string
+  color: string
+  skills: string[]
+}
+
+interface SkillPillProps {
+  skill: string
+  color: string
+  darkMode: boolean
+}
+
+const SKILL_CATEGORIES: SkillCategory[] = [
   {
     icon: Code2,
     label: 'Languages',
@@ -28,20 +44,20 @@ const SKILL_CATEGORIES = [
   },
 ]
 
-function SkillPill({ skill, color, darkMode }) {
+function SkillPill({ skill, color, darkMode }: SkillPillProps) {
   return (
     <span
       className={`skill-pill inline-flex items-center ${
         darkMode ? '' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700'
       }`}
-      style={{ '--pill-color': color }}
+     style={{ '--pill-color': color } as React.CSSProperties}
     >
       {skill}
     </span>
   )
 }
 
-export default function Skills({ darkMode }) {
+export default function Skills({ darkMode }: SkillsProps) {
   return (
     <section id="skills" className="relative py-28 px-6 overflow-hidden">
       {/* Background subtle glow */}

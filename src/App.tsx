@@ -1,16 +1,16 @@
-import React, { useState, useEffect } from 'react'
-import Navbar from './components/Navbar.jsx'
-import Hero from './sections/Hero.jsx'
-import About from './sections/About.jsx'
-import Skills from './sections/Skills.jsx'
-import Projects from './sections/Projects.jsx'
-import Experience from './sections/Experience.jsx'
-import Contact from './sections/Contact.jsx'
-import Footer from './components/Footer.jsx'
+import { useState, useEffect } from 'react'
+import Navbar from './components/Navbar.js'
+import Hero from './sections/Hero.js'
+import About from './sections/About.js'
+import Skills from './sections/Skills.js'
+import Projects from './sections/Projects.js'
+import Experience from './sections/Experience.js'
+import Contact from './sections/Contact.js'
+import Footer from './components/Footer.js'
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true)
-  const [activeSection, setActiveSection] = useState('hero')
+  const [darkMode, setDarkMode] = useState<boolean>(true)
+  const [activeSection, setActiveSection] = useState<string>('hero')  
 
   // Dark mode toggle on <html>
   useEffect(() => {

@@ -1,5 +1,8 @@
-import React from 'react'
 import { MapPin, Coffee, Layers, Zap, Server, Database } from 'lucide-react'
+
+interface AboutProps {
+  darkMode: boolean
+}
 
 const INTERESTS = [
   { icon: Server, label: 'Backend Architecture', desc: 'High-throughput APIs and service layers' },
@@ -15,7 +18,7 @@ const STATS = [
   { value: '50K+', label: 'Daily API Req.' },
 ]
 
-export default function About({ darkMode }) {
+export default function About({ darkMode }: AboutProps) {
   return (
     <section id="about" className="relative py-28 px-6 overflow-hidden">
       {/* Section border top */}

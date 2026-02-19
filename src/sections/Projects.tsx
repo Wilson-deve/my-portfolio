@@ -1,7 +1,34 @@
-import React from 'react'
-import { Github, ExternalLink, Layers, ArrowUpRight } from 'lucide-react'
+import { Github, ExternalLink, ArrowUpRight } from 'lucide-react'
 
-const PROJECTS = [
+interface ProjectProps {
+  darkMode: boolean
+}
+
+interface Project {
+  number: string
+  title: string
+  subtitle: string
+  description: string
+  tech: string[]
+  github: string
+  live: string | null
+  featured: boolean
+  color: string
+  icon: string
+}
+
+interface ProjectCardProps {
+  project: Project
+  darkMode: boolean
+  index: number
+}
+
+interface TechBadgeProps {
+  label: string
+  darkMode: boolean
+}
+
+const PROJECTS: Project[] = [
   {
     number: '01',
     title: 'RealSync',
@@ -56,7 +83,7 @@ const PROJECTS = [
   },
 ]
 
-function TechBadge({ label, color, darkMode }) {
+function TechBadge({ label, darkMode }: TechBadgeProps) {
   return (
     <span
       className={`inline-flex items-center font-mono text-[10px] px-2 py-0.5 rounded-md border ${
@@ -70,7 +97,7 @@ function TechBadge({ label, color, darkMode }) {
   )
 }
 
-function ProjectCard({ project, darkMode, index }) {
+function ProjectCard({ project, darkMode, index }: ProjectCardProps) {
   return (
     <div
       className={`animate-on-scroll project-card group relative flex flex-col h-full ${
@@ -135,7 +162,7 @@ function ProjectCard({ project, darkMode, index }) {
         {/* Tech stack */}
         <div className="flex flex-wrap gap-1.5 mb-6">
           {project.tech.map((t) => (
-            <TechBadge key={t} label={t} color={project.color} darkMode={darkMode} />
+           <TechBadge key={t} label={t} darkMode={darkMode} />
           ))}
         </div>
 
@@ -180,7 +207,7 @@ function ProjectCard({ project, darkMode, index }) {
   )
 }
 
-export default function Projects({ darkMode }) {
+export default function Projects({ darkMode }: ProjectProps) {
   return (
     <section id="projects" className="relative py-28 px-6 overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />

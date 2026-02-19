@@ -1,7 +1,29 @@
-import React from 'react'
 import { GraduationCap, Briefcase, Code2, Calendar, MapPin, CheckCircle2 } from 'lucide-react'
 
-const TIMELINE = [
+interface ExperienceProps {
+  darkMode: boolean
+}
+
+interface TimelineEntry {
+  type: string
+  icon: React.ElementType
+  color: string
+  title: string
+  company: string
+  location: string
+  period: string
+  description: string
+  bullets: string[]
+  tech: string[]
+}
+
+interface TimelineItemProps {
+  item: TimelineEntry
+  darkMode: boolean
+  index: number
+}
+
+const TIMELINE: TimelineEntry[] = [
   {
     type: 'work',
     icon: Briefcase,
@@ -55,7 +77,7 @@ const TIMELINE = [
   },
 ]
 
-function TimelineItem({ item, darkMode, index }) {
+function TimelineItem({ item, darkMode, index }: TimelineItemProps) {
   const { icon: Icon, color, title, company, location, period, description, bullets, tech } = item
 
   return (
@@ -94,7 +116,7 @@ function TimelineItem({ item, darkMode, index }) {
               ? 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]'
               : 'bg-white border-slate-200 shadow-sm hover:shadow-md'
           }`}
-          style={{ '--hover-border': color }}
+          style={{ '--hover-border': color } as React.CSSProperties}
         >
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
@@ -162,7 +184,7 @@ function TimelineItem({ item, darkMode, index }) {
   )
 }
 
-export default function Experience({ darkMode }) {
+export default function Experience({ darkMode }: ExperienceProps) {
   return (
     <section id="experience" className="relative py-28 px-6 overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#10b981]/20 to-transparent" />

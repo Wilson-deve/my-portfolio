@@ -1,5 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Moon, Sun, Menu, X, Terminal } from 'lucide-react'
+
+interface NavbarProps {
+  darkMode: boolean
+  setDarkMode: (value: boolean) => void
+  activeSection: string
+}
 
 const NAV_LINKS = [
   { label: 'about', href: '#about' },
@@ -9,7 +15,7 @@ const NAV_LINKS = [
   { label: 'contact', href: '#contact' },
 ]
 
-export default function Navbar({ darkMode, setDarkMode, activeSection }) {
+export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -19,7 +25,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setMobileOpen(false)
     const target = document.querySelector(href)
@@ -43,7 +49,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
           {/* Logo */}
           <a
             href="#hero"
-            onClick={(e) => handleNavClick(e, '#hero')}
+            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#hero')}
             className="flex items-center gap-2 group"
           >
             <div className="w-7 h-7 rounded-md bg-[#00f5ff]/10 border border-[#00f5ff]/20 flex items-center justify-center group-hover:bg-[#00f5ff]/20 transition-all duration-300">
@@ -64,7 +70,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
               <a
                 key={label}
                 href={href}
-                onClick={(e) => handleNavClick(e, href)}
+                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, href)}
                 className={`nav-link text-xs tracking-widest uppercase transition-colors duration-200 ${
                   activeSection === href.replace('#', '')
                     ? 'text-[#00f5ff]'
@@ -85,7 +91,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
           <div className="flex items-center gap-3">
             {/* Dark mode toggle */}
             <button
-              onClick={() => setDarkMode(!darkMode)}
+              onClick={( ) => setDarkMode(!darkMode)}
               className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
                 darkMode
                   ? 'bg-slate-800/60 hover:bg-slate-700/60 text-slate-400 hover:text-amber-300'
@@ -99,7 +105,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
             {/* CTA */}
             <a
               href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#contact')}
               className="hidden md:block btn-primary px-4 py-2 rounded-lg text-xs"
             >
               hire me
@@ -132,7 +138,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
             <a
               key={label}
               href={href}
-              onClick={(e) => handleNavClick(e, href)}
+              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, href)}
               className="font-display text-4xl font-bold text-slate-300 hover:text-[#00f5ff] transition-colors duration-200 tracking-tight"
               style={{ animationDelay: `${i * 60}ms` }}
             >
@@ -141,7 +147,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }) {
           ))}
           <a
             href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
+            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#contact')}
             className="btn-primary px-8 py-3 rounded-xl text-sm mt-4"
           >
             hire me
