@@ -1,233 +1,352 @@
-import { useState, useEffect, useRef } from 'react'
-import { Github, Linkedin, Mail, ChevronRight, Cpu } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ChevronRight,
+  ArrowUpRight,
+  FileCode,
+  Layers,
+  Terminal,
+} from 'lucide-react'
 
-interface HeroProps {
-  darkMode: boolean
-}
+type TabKey = 'overview' | 'stack' | 'architecture'
 
-const TYPED_WORDS = [
-  'backend systems.',
-  'distributed systems.',
-  'real-time infrastructure.',
-  'scalable APIs.',
-  'event-driven architecture.',
+const SOCIAL_LINKS = [
+  { icon: Github,   href: 'https://github.com/Wilson-deve',              label: 'GitHub'   },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/wilsondev26/',    label: 'LinkedIn' },
+  { icon: Mail,     href: 'mailto:nshimiyimanawilson91@gmail.com',       label: 'Email'    },
 ]
 
-function useTypewriter(words: string[], speed: number = 80, pause: number = 2000): string {
-  const [text, setText] = useState('')
-  const [wordIndex, setWordIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
+export default function Hero() {
+  const [activeTab, setActiveTab] = useState<TabKey>('overview')
+  const [kigaliTime, setKigaliTime] = useState<string>('')
 
   useEffect(() => {
-    const current = words[wordIndex % words.length]
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setText(current.slice(0, text.length + 1))
-          if (text.length === current.length) {
-            setTimeout(() => setIsDeleting(true), pause)
-          }
-        } else {
-          setText(current.slice(0, text.length - 1))
-          if (text.length === 0) {
-            setIsDeleting(false)
-            setWordIndex((i) => i + 1)
-          }
-        }
-      },
-      isDeleting ? speed / 2 : speed
-    )
-    return () => clearTimeout(timeout)
-  }, [text, isDeleting, wordIndex, words, speed, pause])
+    const updateTime = () => {
+      try {
+        const now = new Date()
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Kigali',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(now)
+        setKigaliTime(`${formatted} CAT · UTC+2`)
+      } catch {
+        setKigaliTime('Kigali · UTC+2')
+      }
+    }
 
-  return text
-}
+    updateTime()
+    const timer = setInterval(updateTime, 1000)
+    return () => clearInterval(timer)
+  }, [])
 
-export default function Hero({ darkMode }: HeroProps) {
-  const typed = useTypewriter(TYPED_WORDS)
-  const heroRef = useRef<HTMLElement>(null)
-
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
     <section
       id="hero"
-      ref={heroRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-16"
+      className="min-h-[calc(100vh-3.5rem)] flex items-center pt-16 pb-20 lg:py-28"
     >
-      {/* ── Background layers ── */}
-      {/* Grid */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-100"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px',
-        }}
-      />
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-      {/* Radial glow top */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(ellipse 80% 50% at 50% -5%, rgba(0,245,255,0.09) 0%, transparent 60%),
-                       radial-gradient(ellipse 50% 30% at 80% 60%, rgba(59,130,246,0.06) 0%, transparent 55%)`,
-        }}
-      />
+          {/* ── Left Column (lg:col-span-7) ── */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
 
-      {/* Animated orbs */}
-      <div
-        className="absolute top-32 left-[10%] w-64 h-64 rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(0,245,255,0.06) 0%, transparent 70%)',
-          animation: 'float 8s ease-in-out infinite',
-          filter: 'blur(20px)',
-        }}
-      />
-      <div
-        className="absolute bottom-40 right-[8%] w-80 h-80 rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%)',
-          animation: 'float 10s ease-in-out infinite reverse',
-          filter: 'blur(30px)',
-        }}
-      />
-
-      {/* ── Content ── */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <div
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-8"
-          style={{
-            background: 'rgba(0,245,255,0.04)',
-            borderColor: 'rgba(0,245,255,0.15)',
-            animation: 'fadeUp 0.6s ease forwards',
-          }}
-        >
-          <div className="w-1.5 h-1.5 rounded-full bg-[#00f5ff] animate-pulse" />
-          <span className="font-mono text-xs text-[#00f5ff]/70 tracking-widest uppercase">
-            Available for opportunities
-          </span>
-        </div>
-
-        {/* Name */}
-        <h1
-          className={`font-display font-bold leading-[0.95] tracking-[-0.04em] mb-6 ${
-            darkMode ? 'text-white' : 'text-slate-900'
-          }`}
-          style={{
-            fontSize: 'clamp(3rem, 10vw, 7rem)',
-            animation: 'fadeUp 0.7s 0.1s ease both',
-          }}
-        >
-          Wilson
-          <br />
-          <span className="gradient-text">Nshimiyimana</span>
-        </h1>
-
-        {/* Title row */}
-        <div
-          className="flex items-center justify-center gap-3 mb-6"
-          style={{ animation: 'fadeUp 0.7s 0.2s ease both' }}
-        >
-          <div className="h-px w-8 bg-[#00f5ff]/30" />
-          <div className="flex items-center gap-2">
-            <Cpu size={14} className="text-[#00f5ff]/60" />
-            <span className="font-mono text-sm tracking-[0.15em] uppercase text-slate-400">
-              Software Engineer
-            </span>
-          </div>
-          <div className="h-px w-8 bg-[#00f5ff]/30" />
-        </div>
-
-        {/* Typewriter tagline */}
-        <p
-          className={`text-xl md:text-2xl font-light mb-10 ${
-            darkMode ? 'text-slate-400' : 'text-slate-600'
-          }`}
-          style={{ animation: 'fadeUp 0.7s 0.3s ease both' }}
-        >
-          I build{' '}
-          <span className={`font-medium ${darkMode ? 'text-slate-200' : 'text-slate-800'}`}>
-            {typed}
-          </span>
-          <span className="cursor" />
-        </p>
-
-        {/* CTA Buttons */}
-        <div
-          className="flex flex-wrap items-center justify-center gap-4 mb-14"
-          style={{ animation: 'fadeUp 0.7s 0.4s ease both' }}
-        >
-          <button
-            onClick={() => scrollToSection('#projects')}
-            className="btn-primary px-7 py-3.5 rounded-xl flex items-center gap-2 group"
-          >
-            View Projects
-            <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-          </button>
-          <button
-            onClick={() => scrollToSection('#contact')}
-            className="btn-secondary px-7 py-3.5 rounded-xl"
-          >
-            Contact Me
-          </button>
-        </div>
-
-        {/* Social links */}
-        <div
-          className="flex items-center justify-center gap-4"
-          style={{ animation: 'fadeUp 0.7s 0.5s ease both' }}
-        >
-          {[
-            { icon: Github, href: 'https://github.com/Wilson-deve', label: 'GitHub' },
-            { icon: Linkedin, href: 'https://www.linkedin.com/in/wilsondev26/', label: 'LinkedIn' },
-            { icon: Mail, href: 'mailto:nshimiyimanawilson91@gmail.com', label: 'Email' },
-          ].map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-                darkMode
-                  ? 'bg-slate-800/40 border-white/[0.07] text-slate-500 hover:text-[#00f5ff] hover:border-[#00f5ff]/30 hover:bg-[#00f5ff]/05'
-                  : 'bg-white border-slate-200 text-slate-400 hover:text-cyan-500 hover:border-cyan-200'
-              }`}
+            {/* Availability badge */}
+            <div
+              className="inline-flex items-center gap-2 mb-8 px-3 py-1 rounded-full w-fit
+                         border border-emerald-500/20 bg-emerald-500/10"
+              style={{ animation: 'fadeUp 0.5s ease-out forwards' }}
             >
-              <Icon size={16} />
-            </a>
-          ))}
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+              <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 tracking-wide">
+                Open to opportunities
+              </span>
+            </div>
+
+            {/* Name */}
+            <h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight
+                         text-zinc-900 dark:text-zinc-50 mb-5 leading-[1.05]"
+              style={{ animation: 'fadeUp 0.5s 0.07s ease-out both' }}
+            >
+              Wilson Nshimiyimana
+            </h1>
+
+            {/* Role subtitle */}
+            <p
+              className="font-mono text-sm sm:text-base text-zinc-500 dark:text-zinc-400 mb-6 tracking-wide"
+              style={{ animation: 'fadeUp 0.5s 0.14s ease-out both' }}
+            >
+              Software Engineer · Backend &amp; Distributed Systems · Kigali, Rwanda
+            </p>
+
+            {/* Static 2-sentence engineering bio */}
+            <p
+              className="text-base sm:text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 mb-10 max-w-xl"
+              style={{ animation: 'fadeUp 0.5s 0.21s ease-out both' }}
+            >
+              I design and build backend systems that hold up under load — distributed event pipelines,
+              scalable API gateways, and real-time collaboration infrastructure.
+              My work is focused on correctness under concurrency, operational predictability, and sustainable throughput at scale.
+            </p>
+
+            {/* CTA Buttons */}
+            <div
+              className="flex flex-wrap items-center gap-3 mb-12"
+              style={{ animation: 'fadeUp 0.5s 0.28s ease-out both' }}
+            >
+              <button
+                onClick={() => scrollTo('#projects')}
+                className="btn-primary px-5 py-2.5 rounded-lg gap-1.5 group cursor-pointer"
+              >
+                View Projects
+                <ChevronRight
+                  size={15}
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
+                />
+              </button>
+              <button
+                onClick={() => scrollTo('#contact')}
+                className="btn-secondary px-5 py-2.5 rounded-lg gap-1.5 group cursor-pointer"
+              >
+                Get in Touch
+                <ArrowUpRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                />
+              </button>
+            </div>
+
+            {/* Social links */}
+            <div
+              className="flex items-center gap-2.5"
+              style={{ animation: 'fadeUp 0.5s 0.35s ease-out both' }}
+            >
+              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800
+                             flex items-center justify-center
+                             text-zinc-500 dark:text-zinc-400
+                             hover:text-zinc-900 dark:hover:text-zinc-100
+                             hover:border-zinc-400 dark:hover:border-zinc-600
+                             hover:bg-zinc-100 dark:hover:bg-white/[0.04]
+                             transition-all duration-200"
+                >
+                  <Icon size={15} />
+                </a>
+              ))}
+            </div>
+
+          </div>
+
+          {/* ── Right Column (lg:col-span-5): Interactive System Spec Card ── */}
+          <div
+            className="lg:col-span-5 w-full"
+            style={{ animation: 'fadeUp 0.5s 0.2s ease-out both' }}
+          >
+            <div
+              className="bg-[#14171D] border border-zinc-800/80 border-t-white/10
+                         rounded-xl overflow-hidden shadow-2xl transition-all duration-200"
+            >
+              {/* Window Header */}
+              <div className="flex items-center justify-between px-4 py-3 bg-[#101217] border-b border-zinc-800/70">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-700/70" />
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+                  <Terminal size={12} className="text-zinc-500" />
+                  <span>wilson@kigali:~/systems</span>
+                </div>
+              </div>
+
+              {/* Tab Selector Bar */}
+              <div className="flex items-center px-2 pt-2 bg-[#101217] border-b border-zinc-800/70 gap-1 overflow-x-auto scrollbar-none">
+                <button
+                  onClick={() => setActiveTab('overview')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-t-md font-mono text-xs transition-colors duration-150 cursor-pointer ${
+                    activeTab === 'overview'
+                      ? 'bg-[#14171D] text-emerald-400 border-t border-x border-zinc-700/70'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
+                  }`}
+                >
+                  <FileCode size={12} className={activeTab === 'overview' ? 'text-emerald-400' : 'text-zinc-500'} />
+                  overview.json
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('stack')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-t-md font-mono text-xs transition-colors duration-150 cursor-pointer ${
+                    activeTab === 'stack'
+                      ? 'bg-[#14171D] text-emerald-400 border-t border-x border-zinc-700/70'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
+                  }`}
+                >
+                  <FileCode size={12} className={activeTab === 'stack' ? 'text-emerald-400' : 'text-zinc-500'} />
+                  stack.ts
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('architecture')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-t-md font-mono text-xs transition-colors duration-150 cursor-pointer ${
+                    activeTab === 'architecture'
+                      ? 'bg-[#14171D] text-emerald-400 border-t border-x border-zinc-700/70'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
+                  }`}
+                >
+                  <Layers size={12} className={activeTab === 'architecture' ? 'text-emerald-400' : 'text-zinc-500'} />
+                  architecture
+                </button>
+              </div>
+
+              {/* Tab Content Display */}
+              <div className="p-4 sm:p-5 font-mono text-xs min-h-[300px] flex flex-col justify-between overflow-x-auto text-zinc-300">
+                {activeTab === 'overview' && (
+                  <div className="space-y-1 leading-relaxed">
+                    <p className="text-zinc-500 select-none">{'// system spec & focus'}</p>
+                    <p><span className="text-zinc-500">{'{'}</span></p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"engineer"</span>: <span className="text-emerald-400">"Wilson Nshimiyimana"</span>,
+                    </p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"role"</span>: <span className="text-emerald-400">"Backend &amp; Distributed Systems"</span>,
+                    </p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"location"</span>: <span className="text-emerald-400">"Kigali, Rwanda (UTC+2)"</span>,
+                    </p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"status"</span>: <span className="text-emerald-400">"available_for_hire"</span>,
+                    </p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"focus_areas"</span>: <span className="text-zinc-500">[</span>
+                    </p>
+                    <p className="pl-8 text-zinc-300">
+                      <span className="text-emerald-400">"High-throughput APIs"</span>,
+                    </p>
+                    <p className="pl-8 text-zinc-300">
+                      <span className="text-emerald-400">"Distributed task queues"</span>,
+                    </p>
+                    <p className="pl-8 text-zinc-300">
+                      <span className="text-emerald-400">"Real-time event pipelines"</span>
+                    </p>
+                    <p className="pl-4 text-zinc-500">{']'},</p>
+                    <p className="pl-4">
+                      <span className="text-zinc-400">"metrics"</span>: <span className="text-zinc-500">{'{'}</span>
+                    </p>
+                    <p className="pl-8">
+                      <span className="text-zinc-400">"query_optimization"</span>: <span className="text-amber-400">"+40%"</span>,
+                    </p>
+                    <p className="pl-8">
+                      <span className="text-zinc-400">"daily_throughput"</span>: <span className="text-amber-400">"50K+ req"</span>,
+                    </p>
+                    <p className="pl-8">
+                      <span className="text-zinc-400">"target_p99"</span>: <span className="text-amber-400">"&lt; 50ms"</span>
+                    </p>
+                    <p className="pl-4 text-zinc-500">{'}'}</p>
+                    <p className="text-zinc-500">{'}'}</p>
+                  </div>
+                )}
+
+                {activeTab === 'stack' && (
+                  <div className="space-y-3 leading-relaxed">
+                    <p className="text-zinc-500 select-none">{'// core production stack'}</p>
+                    <div className="space-y-2">
+                      <div>
+                        <span className="text-zinc-500">languages: </span>
+                        <span className="text-emerald-400">TypeScript</span>,{' '}
+                        <span className="text-emerald-400">Go</span>,{' '}
+                        <span className="text-emerald-400">Python</span>,{' '}
+                        <span className="text-emerald-400">SQL</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500">backends: </span>
+                        <span className="text-zinc-200">Node.js</span>,{' '}
+                        <span className="text-zinc-200">Express</span>,{' '}
+                        <span className="text-zinc-200">FastAPI</span>,{' '}
+                        <span className="text-zinc-200">Socket.io</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500">data_stores: </span>
+                        <span className="text-amber-400">PostgreSQL</span>,{' '}
+                        <span className="text-amber-400">Redis Pub/Sub</span>,{' '}
+                        <span className="text-amber-400">Prisma ORM</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500">messaging: </span>
+                        <span className="text-zinc-200">Apache Kafka</span>,{' '}
+                        <span className="text-zinc-200">WebSockets</span>,{' '}
+                        <span className="text-zinc-200">SSE</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500">infra_tools: </span>
+                        <span className="text-zinc-200">Docker</span>,{' '}
+                        <span className="text-zinc-200">Kubernetes</span>,{' '}
+                        <span className="text-zinc-200">Linux</span>,{' '}
+                        <span className="text-zinc-200">CI/CD</span>
+                      </div>
+                    </div>
+                    <div className="pt-2 text-[11px] text-zinc-500 border-t border-zinc-800/60">
+                      {'// strictly typed · containerized · horizontally scalable'}
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'architecture' && (
+                  <div className="space-y-3 text-xs leading-relaxed">
+                    <p className="text-zinc-500 select-none">{'// system design principles'}</p>
+                    <div className="space-y-2.5">
+                      <div className="p-2 rounded bg-zinc-900/50 border border-zinc-800/60">
+                        <div className="text-emerald-400 font-medium">01 / High Availability</div>
+                        <div className="text-zinc-400 text-[11px]">
+                          Zero-single-point-of-failure topologies with circuit breakers and automated health checks.
+                        </div>
+                      </div>
+                      <div className="p-2 rounded bg-zinc-900/50 border border-zinc-800/60">
+                        <div className="text-emerald-400 font-medium">02 / Concurrency &amp; State</div>
+                        <div className="text-zinc-400 text-[11px]">
+                          Conflict resolution via Operational Transformation &amp; distributed locking via Redis.
+                        </div>
+                      </div>
+                      <div className="p-2 rounded bg-zinc-900/50 border border-zinc-800/60">
+                        <div className="text-emerald-400 font-medium">03 / Low Latency Caching</div>
+                        <div className="text-zinc-400 text-[11px]">
+                          Cache-aside multi-layer caching ensuring sub-10ms reads on high-frequency queries.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Status Bar Footer */}
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#101217] border-t border-zinc-800/80 font-mono text-[11px]">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="text-emerald-400">All systems operational</span>
+                </div>
+                <div className="text-zinc-500">
+                  {kigaliTime || 'Kigali · UTC+2'}
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        style={{ animation: 'fadeIn 1s 1s ease both' }}
-      >
-        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-slate-600">
-          scroll
-        </span>
-        <div
-          className="w-px h-10 bg-gradient-to-b from-[#00f5ff]/30 to-transparent"
-          style={{ animation: 'float 2s ease-in-out infinite' }}
-        />
-      </div>
-
-      {/* Corner decorations */}
-      {/* <div className="absolute top-24 left-6 font-mono text-[10px] text-slate-700 hidden lg:block select-none">
-        <div>{'// rwandan engineer'}</div>
-        <div>{'// kigali → world'}</div>
-      </div>
-      <div className="absolute top-24 right-6 font-mono text-[10px] text-slate-700 text-right hidden lg:block select-none">
-        <div>v1.0.0</div>
-        <div>{new Date().getFullYear()}</div>
-      </div> */}
     </section>
   )
 }

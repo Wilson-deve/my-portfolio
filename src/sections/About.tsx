@@ -1,130 +1,127 @@
-import { MapPin, Coffee, Layers, Zap, Server, Database } from 'lucide-react'
-
-interface AboutProps {
-  darkMode: boolean
-}
+import { MapPin, Coffee, Server, Layers, Zap, Database } from 'lucide-react'
 
 const INTERESTS = [
-  { icon: Server, label: 'Backend Architecture', desc: 'High-throughput APIs and service layers' },
-  { icon: Layers, label: 'Distributed Systems', desc: 'Fault-tolerant, scalable infrastructure' },
-  { icon: Zap, label: 'Real-Time Systems', desc: 'WebSockets, event streaming, low latency' },
-  { icon: Database, label: 'Database Engineering', desc: 'Query optimization, data modeling' },
+  { icon: Server,   label: 'Backend Architecture',  desc: 'High-throughput APIs and service layers'       },
+  { icon: Layers,   label: 'Distributed Systems',   desc: 'Fault-tolerant, scalable infrastructure'       },
+  { icon: Zap,      label: 'Real-Time Systems',     desc: 'WebSockets, event streaming, low latency'      },
+  { icon: Database, label: 'Database Engineering',  desc: 'Query optimization, data modeling'             },
 ]
 
 const STATS = [
-  { value: '4+', label: 'Years Coding' },
-  { value: '10+', label: 'Projects Built' },
-  { value: '40%', label: 'Faster Queries' },
-  { value: '50K+', label: 'Daily API Req.' },
+  { value: '4+',   label: 'Years Coding'     },
+  { value: '10+',  label: 'Projects Built'   },
+  { value: '40%',  label: 'Query Speedup'    },
+  { value: '50K+', label: 'Daily API Req.'   },
 ]
 
-export default function About({ darkMode }: AboutProps) {
+export default function About() {
   return (
-    <section id="about" className="relative py-28 px-6 overflow-hidden">
-      {/* Section border top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00f5ff]/20 to-transparent" />
+    <section
+      id="about"
+      className="py-24 border-t border-zinc-200/80 dark:border-zinc-800/60"
+    >
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
 
-      <div className="max-w-6xl mx-auto">
-        {/* Section label */}
-        <div className="animate-on-scroll flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-[#00f5ff]/60 tracking-widest uppercase">01 /</span>
-          <h2 className={`section-heading text-4xl md:text-5xl ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-            About Me
-          </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-[#00f5ff]/20 to-transparent ml-4 hidden sm:block" />
+        {/* ── Section label ── */}
+        <div className="animate-on-scroll flex items-center gap-3 mb-12">
+          <span className="font-mono text-xs text-zinc-400 dark:text-zinc-600 tracking-widest uppercase">01 /</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">About</h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left — text */}
-          <div className="space-y-6 animate-on-scroll">
-            {/* Location badge */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+
+          {/* ── Left: text ── */}
+          <div className="space-y-5 animate-on-scroll">
             <div className="inline-flex items-center gap-1.5">
-              <MapPin size={12} className="text-[#00f5ff]/60" />
-              <span className="font-mono text-xs text-slate-500 tracking-wider">Kigali, Rwanda</span>
+              <MapPin size={12} className="text-zinc-400 dark:text-zinc-500" />
+              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tracking-wider">
+                Kigali, Rwanda
+              </span>
             </div>
 
-            <p className={`text-lg leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
-              I'm a <span className={`font-semibold ${darkMode ? 'text-white' : 'text-slate-900'}`}>Computer & Software Engineering</span> graduate with a deep passion for building
-              systems that work reliably at scale. I thrive at the intersection of performance
-              and resilience — crafting backends that don't just handle load, they{' '}
-              <span className="text-[#00f5ff] font-medium">embrace it</span>.
+            <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Computer &amp; Software Engineering graduate focused on systems that perform reliably at scale.
+              I work at the intersection of throughput and correctness — building backends that handle concurrency,
+              distributed state, and high request volumes without compromising consistency.
             </p>
 
-            <p className={`text-base leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-              My journey started with curiosity about how the internet actually works underneath —
-              the message queues, the consensus algorithms, the I/O models. That curiosity turned
-              into a craft. Today, I design and build distributed systems, real-time event pipelines,
-              and scalable API architectures.
+            <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              My interest started with understanding the internet at the protocol level —
+              message queues, consensus algorithms, I/O models. That turned into a practice of designing
+              distributed systems, real-time event pipelines, and API architectures that hold up under load.
             </p>
 
-            <p className={`text-base leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-              When I'm not engineering software, I'm reading about systems design, contributing to
-              open-source, or exploring new database internals. Currently based in Kigali and open
-              to remote opportunities worldwide.
+            <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Currently open to remote roles globally.
+              Outside engineering: systems design reading, open-source contributions, database internals.
             </p>
 
-            {/* Fun fact */}
-            <div
-              className={`flex items-start gap-3 p-4 rounded-xl border mt-2 ${
-                darkMode
-                  ? 'bg-[#00f5ff]/[0.03] border-[#00f5ff]/10'
-                  : 'bg-cyan-50/50 border-cyan-100'
-              }`}
-            >
-              <Coffee size={15} className="text-[#00f5ff]/60 mt-0.5 shrink-0" />
-              <p className={`text-sm ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                <span className={`font-medium ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>Fun fact:</span>{' '}
-                I once traced a production bug to an N+1 query that was making 2,000 DB calls
-                per request. Fixing it was oddly satisfying.
+            {/* Debug log */}
+            <div className="flex items-start gap-3 p-4 rounded-lg
+                            border border-zinc-200/80 dark:border-zinc-800/60
+                            bg-zinc-50 dark:bg-white/[0.02] mt-2">
+              <Coffee size={14} className="text-zinc-400 dark:text-zinc-500 mt-0.5 shrink-0" />
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <span className="font-medium text-zinc-800 dark:text-zinc-300">Debug log: </span>
+                Traced a production incident to an N+1 query generating 2,000 DB calls per request.
+                One index and a query rewrite cut it to 3.
               </p>
             </div>
           </div>
 
-          {/* Right — stats + interests */}
+          {/* ── Right: stats + interests ── */}
           <div className="space-y-8">
-            {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-4 animate-on-scroll" style={{ transitionDelay: '100ms' }}>
+
+            {/* Stats */}
+            <div
+              className="grid grid-cols-2 gap-3 animate-on-scroll"
+              style={{ transitionDelay: '80ms' }}
+            >
               {STATS.map(({ value, label }) => (
                 <div
                   key={label}
-                  className={`p-5 rounded-2xl border project-card ${
-                    darkMode ? '' : 'bg-white border-slate-200'
-                  }`}
+                  className="card p-4 group hover:-translate-y-0.5"
                 >
-                  <div className="gradient-text font-display text-3xl font-bold mb-1">{value}</div>
-                  <div className={`font-mono text-xs tracking-wider ${darkMode ? 'text-slate-500' : 'text-slate-400'}`}>
+                  <div className="font-sans text-2xl font-bold tracking-tight
+                                  text-zinc-900 dark:text-zinc-100 mb-1">
+                    {value}
+                  </div>
+                  <div className="font-mono text-xs text-zinc-500 dark:text-zinc-500 tracking-wide">
                     {label}
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Interests */}
-            <div className="space-y-3 animate-on-scroll" style={{ transitionDelay: '200ms' }}>
-              <h3 className={`font-mono text-xs tracking-widest uppercase mb-4 ${darkMode ? 'text-slate-600' : 'text-slate-400'}`}>
-                Core Interests
+            {/* Focus areas */}
+            <div
+              className="space-y-2 animate-on-scroll"
+              style={{ transitionDelay: '160ms' }}
+            >
+              <h3 className="font-mono text-xs text-zinc-400 dark:text-zinc-600
+                             tracking-widest uppercase mb-3">
+                Focus Areas
               </h3>
               {INTERESTS.map(({ icon: Icon, label, desc }) => (
                 <div
                   key={label}
-                  className={`flex items-center gap-4 p-3.5 rounded-xl border transition-all duration-300 cursor-default group ${
-                    darkMode
-                      ? 'border-white/[0.05] hover:border-[#00f5ff]/20 hover:bg-[#00f5ff]/[0.03]'
-                      : 'border-slate-100 hover:border-cyan-200 hover:bg-cyan-50/40 bg-white'
-                  }`}
+                  className="flex items-center gap-3 p-3 rounded-lg
+                             border border-zinc-200/80 dark:border-zinc-800/60
+                             hover:border-zinc-300 dark:hover:border-zinc-700
+                             hover:bg-zinc-50 dark:hover:bg-white/[0.03]
+                             transition-all duration-200 cursor-default"
                 >
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                    darkMode ? 'bg-[#00f5ff]/10' : 'bg-cyan-100'
-                  }`}>
-                    <Icon size={14} className="text-[#00f5ff]" />
-                  </div>
+                  <Icon size={15} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
                   <div>
-                    <div className={`text-sm font-medium ${darkMode ? 'text-slate-200' : 'text-slate-800'}`}>{label}</div>
-                    <div className={`text-xs ${darkMode ? 'text-slate-600' : 'text-slate-400'}`}>{desc}</div>
+                    <div className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                      {label}
+                    </div>
+                    <div className="text-xs text-zinc-500 dark:text-zinc-500">{desc}</div>
                   </div>
                 </div>
               ))}
             </div>
+
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Menu, X, Terminal } from 'lucide-react'
+import { Moon, Sun, Menu, X } from 'lucide-react'
 
 interface NavbarProps {
   darkMode: boolean
@@ -8,19 +8,18 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'about', href: '#about' },
-  { label: 'skills', href: '#skills' },
+  { label: 'about',    href: '#about'    },
+  { label: 'skills',   href: '#skills'   },
   { label: 'projects', href: '#projects' },
-  { label: 'experience', href: '#experience' },
-  { label: 'contact', href: '#contact' },
+  { label: 'contact',  href: '#contact'  },
 ]
 
 export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled,    setScrolled]    = useState(false)
+  const [mobileOpen,  setMobileOpen]  = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -28,95 +27,93 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarP
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setMobileOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? darkMode
-              ? 'bg-[#020817]/90 backdrop-blur-xl border-b border-white/[0.05]'
-              : 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm'
-            : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled ? 'navbar-scrolled' : 'bg-transparent'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 h-14 flex items-center justify-between">
+
+          {/* ── Logo ── */}
           <a
             href="#hero"
-            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-2 group"
+            onClick={(e) => handleNavClick(e, '#hero')}
+            className="font-mono text-sm font-medium
+                       text-zinc-800 dark:text-zinc-200
+                       hover:text-zinc-600 dark:hover:text-zinc-400
+                       transition-colors duration-200"
           >
-            <div className="w-7 h-7 rounded-md bg-[#00f5ff]/10 border border-[#00f5ff]/20 flex items-center justify-center group-hover:bg-[#00f5ff]/20 transition-all duration-300">
-              <Terminal size={13} className="text-[#00f5ff]" />
-            </div>
-            <span
-              className={`font-mono text-sm font-medium tracking-tight ${
-                darkMode ? 'text-slate-300' : 'text-slate-700'
-              }`}
-            >
-              wilson<span className="text-[#00f5ff]">.</span>dev
-            </span>
+            wilson<span className="text-emerald-600 dark:text-emerald-400">.</span>dev
           </a>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, href)}
-                className={`nav-link text-xs tracking-widest uppercase transition-colors duration-200 ${
-                  activeSection === href.replace('#', '')
-                    ? 'text-[#00f5ff]'
-                    : darkMode
-                    ? 'text-slate-500 hover:text-slate-200'
-                    : 'text-slate-400 hover:text-slate-800'
-                }`}
-              >
-                {activeSection === href.replace('#', '') && (
-                  <span className="text-[#00f5ff] mr-1.5 text-[8px]">◆</span>
-                )}
-                {label}
-              </a>
-            ))}
+          {/* ── Desktop nav ── */}
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map(({ label, href }) => {
+              const isActive = activeSection === href.replace('#', '')
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href)}
+                  className={`relative font-mono text-xs px-3 py-1.5 rounded-md tracking-wide
+                              transition-all duration-200 ${
+                    isActive
+                      ? 'text-zinc-900 dark:text-zinc-100 bg-zinc-100/80 dark:bg-white/[0.07]'
+                      : 'text-zinc-500 dark:text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300 hover:bg-zinc-100/60 dark:hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute left-1.5 top-1/2 -translate-y-1/2
+                                     w-1 h-1 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                  )}
+                  <span className={isActive ? 'ml-2' : ''}>{label}</span>
+                </a>
+              )
+            })}
           </nav>
 
-          {/* Right controls */}
-          <div className="flex items-center gap-3">
-            {/* Dark mode toggle */}
+          {/* ── Right controls ── */}
+          <div className="flex items-center gap-2">
+
+            {/* Theme toggle */}
             <button
-              onClick={( ) => setDarkMode(!darkMode)}
-              className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
-                darkMode
-                  ? 'bg-slate-800/60 hover:bg-slate-700/60 text-slate-400 hover:text-amber-300'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-amber-500'
-              }`}
+              onClick={() => setDarkMode(!darkMode)}
+              className="w-8 h-8 rounded-md
+                         border border-zinc-200 dark:border-zinc-800
+                         flex items-center justify-center
+                         text-zinc-500 dark:text-zinc-400
+                         hover:text-zinc-900 dark:hover:text-zinc-100
+                         hover:border-zinc-400 dark:hover:border-zinc-600
+                         hover:bg-zinc-100 dark:hover:bg-white/[0.05]
+                         transition-all duration-200"
               aria-label="Toggle dark mode"
             >
               {darkMode ? <Sun size={14} /> : <Moon size={14} />}
             </button>
 
-            {/* CTA */}
+            {/* Hire me CTA */}
             <a
               href="#contact"
-              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#contact')}
-              className="hidden md:block btn-primary px-4 py-2 rounded-lg text-xs"
+              onClick={(e) => handleNavClick(e, '#contact')}
+              className="hidden md:inline-flex btn-primary px-3.5 py-1.5 rounded-md text-xs"
             >
-              hire me
+              Hire me
             </a>
 
             {/* Mobile burger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`md:hidden w-8 h-8 rounded-lg flex items-center justify-center ${
-                darkMode ? 'bg-slate-800/60 text-slate-400' : 'bg-slate-100 text-slate-600'
-              }`}
+              className="md:hidden w-8 h-8 rounded-md
+                         border border-zinc-200 dark:border-zinc-800
+                         flex items-center justify-center
+                         text-zinc-500 dark:text-zinc-400
+                         hover:border-zinc-400 dark:hover:border-zinc-600
+                         transition-all duration-200"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X size={16} /> : <Menu size={16} />}
@@ -125,32 +122,40 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarP
         </div>
       </header>
 
-      {/* Mobile nav overlay */}
+      {/* ── Mobile nav overlay ── */}
       <div
-        className={`md:hidden fixed inset-0 z-40 mobile-nav transition-all duration-400 flex flex-col ${
+        className={`md:hidden fixed inset-0 z-40 mobile-nav flex flex-col
+                    transition-opacity duration-200 ${
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Top spacer for header */}
-        <div className="h-16" />
-        <div className="flex-1 flex flex-col items-center justify-center gap-8 pb-16">
-          {NAV_LINKS.map(({ label, href }, i) => (
-            <a
-              key={label}
-              href={href}
-              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, href)}
-              className="font-display text-4xl font-bold text-slate-300 hover:text-[#00f5ff] transition-colors duration-200 tracking-tight"
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              {label}
-            </a>
-          ))}
+        {/* Header spacer */}
+        <div className="h-14 border-b border-zinc-200/80 dark:border-zinc-800/60" />
+        <div className="flex-1 flex flex-col items-start justify-center gap-4 px-8 pb-16">
+          {NAV_LINKS.map(({ label, href }) => {
+            const isActive = activeSection === href.replace('#', '')
+            return (
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => handleNavClick(e, href)}
+                className={`font-sans text-3xl font-semibold tracking-tight
+                            transition-colors duration-200 ${
+                  isActive
+                    ? 'text-zinc-900 dark:text-zinc-100'
+                    : 'text-zinc-400 dark:text-zinc-600 hover:text-zinc-700 dark:hover:text-zinc-300'
+                }`}
+              >
+                {label}
+              </a>
+            )
+          })}
           <a
             href="#contact"
-            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '#contact')}
-            className="btn-primary px-8 py-3 rounded-xl text-sm mt-4"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            className="btn-primary mt-4 px-6 py-2.5 rounded-lg text-sm"
           >
-            hire me
+            Hire me
           </a>
         </div>
       </div>
